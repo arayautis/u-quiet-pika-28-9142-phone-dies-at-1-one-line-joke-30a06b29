@@ -7,7 +7,10 @@
 # line at runtime and fails loudly instead of writing a bad entry:
 # an empty line says nothing, anything over 140 characters is no
 # longer one tight line, and a line break would break the single
-# line the judge compares.
+# line the judge compares. It also refuses a line that never mentions
+# the moment itself (1% battery): the judge's first criterion is that
+# the joke must be about a phone dying at 1%, so a line without it
+# would lose to any joke that has it.
 
 import os
 
@@ -38,6 +41,10 @@ def validate_entry(text):
     if "\n" in text or "\r" in text:
         raise ValueError(
             "Entry must stay one tight single line (no line breaks)."
+        )
+    if "1%" not in text:
+        raise ValueError(
+            "Entry must be a joke about a phone dying at 1% battery."
         )
 
 
