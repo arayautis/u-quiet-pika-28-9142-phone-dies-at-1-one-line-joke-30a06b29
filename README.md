@@ -29,7 +29,9 @@ This writes the joke to `/output/entry.txt`.
 
 - non-empty (at least 1 character, not only whitespace),
 - at most 140 characters,
-- one single line (no line breaks — the judge compares one tight line).
+- one single line (no line breaks — the judge compares one tight line),
+- about the moment itself: the line must mention 1% battery, the
+  judge's first criterion for a joke about a phone dying at 1%.
 
 If the text breaks either rule, the program fails hard with an error
 instead of writing a bad entry.
